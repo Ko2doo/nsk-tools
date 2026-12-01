@@ -30,8 +30,13 @@ node release.mjs 2.1.7
 The project's only workflow. Fires only on a published GitHub Release (step 7 above), not on a tag/branch push:
 
 1. `actions/checkout`
-2. `actions/setup-node` (`lts/*`, registry `registry.npmjs.org`)
-3. `npm ci`
-4. `npx tsc --noEmit` — type-check
-5. `node build.mjs` — build
-6. `npm publish --access public` — token comes from the `NPM_TOKEN` secret (`environment: production`)
+2. `actions/setup-node` (Node `22`, registry `registry.npmjs.org`)
+3. `npm install -g npm@latest` — bumps npm to a version that supports OIDC (see below)
+4. `npm ci`
+5. `npx tsc --noEmit` — type-check
+6. `node build.mjs` — build
+7. `npm publish --access public`
+
+Publishing goes through **npm Trusted Publishing (OIDC)** — there's no `NPM_TOKEN`/`NODE_AUTH_TOKEN` secret at all. The job mints its own OIDC token (`permissions: id-token: write` at the workflow level) and exchanges it for a one-time publish token — npm itself verifies the runner actually belongs to `Ko2doo/nsk-tools`, the `publish.yml` file, and the `production` environment. Requirements: npm CLI ≥ 11.5.1, Node ≥ 22.14.0 — hence the `npm install -g npm@latest` step.
+
+One-time setup on npmjs.com (Package → Settings → Trusted publishing → GitHub Actions): organization/user `Ko2doo`, repository `nsk-tools`, workflow filename `publish.yml`, environment name `production`, plus explicitly enabling direct `npm publish` (new configs default to staged-only publishing).
