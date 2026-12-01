@@ -24,3 +24,14 @@ node release.mjs 2.1.7
 
 6. **Git** — commits `package.json`/`CHANGELOG.md`(`/package-lock.json`), creates a new `release-v<version>` branch, tags `v<version>`, pushes the branch and the tag.
 7. **GitHub Release** — if `gh` is available, creates the actual Release (`gh release create`) — it's the Release, not the tag push, that triggers `publish.yml` (`on: release: types: [published]`).
+
+## `.github/workflows/publish.yml`
+
+The project's only workflow. Fires only on a published GitHub Release (step 7 above), not on a tag/branch push:
+
+1. `actions/checkout`
+2. `actions/setup-node` (`lts/*`, registry `registry.npmjs.org`)
+3. `npm ci`
+4. `npx tsc --noEmit` — type-check
+5. `node build.mjs` — build
+6. `npm publish --access public` — token comes from the `NPM_TOKEN` secret (`environment: production`)

@@ -24,3 +24,14 @@ node release.mjs 2.1.7
 
 6. **Git** — коммит `package.json`/`CHANGELOG.md`(`/package-lock.json`), новая ветка `release-v<version>`, тег `v<version>`, пуш ветки и тега.
 7. **GitHub Release** — если `gh` доступен, создаётся реальный Release (`gh release create`) — именно он, а не пуш тега, триггерит `publish.yml` (`on: release: types: [published]`).
+
+## `.github/workflows/publish.yml`
+
+Единственный workflow в проекте. Срабатывает только на публикацию GitHub Release (шаг 7 выше), не на пуш тега/ветки:
+
+1. `actions/checkout`
+2. `actions/setup-node` (`lts/*`, registry `registry.npmjs.org`)
+3. `npm ci`
+4. `npx tsc --noEmit` — тайпчек
+5. `node build.mjs` — сборка
+6. `npm publish --access public` — токен берётся из секрета `NPM_TOKEN` (`environment: production`)
