@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.1.8 — 2026-12-01
+
+### 🐛 Fixes
+- Fixed path
+
 ## v2.1.7 — 2026-12-01
 
 ### 🆕 Updates
