@@ -1,6 +1,6 @@
 ---
 paths:
-  - 'dev_logs/**'
+  - "dev_logs/**"
 ---
 
 # dev_logs

@@ -4,21 +4,29 @@
 
 ```ts
 const pkg: PackageJson = JSON.parse(
-  system.fs.readFileSync(system.node_path.resolve(system.__dirname, './package.json'), 'utf-8'),
+  system.fs.readFileSync(
+    system.node_path.resolve(system.__dirname, "./package.json"),
+    "utf-8",
+  ),
 );
 
 yargApp
-  .scriptName('nsk-tools')
+  .scriptName("nsk-tools")
   .version(pkg.version)
   .command(COMMANDS)
   .option(GLOBALOPTIONS)
   .demandCommand()
   .recommendCommands()
   .strict(true)
-  .command('*', false, (y) => y, () => yargApp.showHelp())
+  .command(
+    "*",
+    false,
+    (y) => y,
+    () => yargApp.showHelp(),
+  )
   .fail((msg, err) => {
     const text = msg || err?.message;
-    if (text) console.error('\n' + text + '\n');
+    if (text) console.error("\n" + text + "\n");
     process.exitCode = 1;
   })
   .parse();

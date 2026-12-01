@@ -14,13 +14,13 @@ node release.mjs 2.1.7
 4. **Version** — `package.json.version` is bumped to `<version>`.
 5. **CHANGELOG.md** — regenerated from the commits since the last tag, bucketed by prefix:
 
-   | Commit prefix        | Goes into CHANGELOG section |
-   | ----------------------- | ------------------------------- |
-   | `UPD:FIX: ...`          | Updates **and** Fixes           |
-   | `UPD: ...`              | Updates                         |
-   | `FIX: ...`              | Fixes                            |
-   | `RELEASE:` / `REL:`    | skipped                          |
-   | anything else           | Other Changes                    |
+   | Commit prefix       | Goes into CHANGELOG section |
+   | ------------------- | --------------------------- |
+   | `UPD:FIX: ...`      | Updates **and** Fixes       |
+   | `UPD: ...`          | Updates                     |
+   | `FIX: ...`          | Fixes                       |
+   | `RELEASE:` / `REL:` | skipped                     |
+   | anything else       | Other Changes               |
 
 6. **Git** — commits `package.json`/`CHANGELOG.md`(`/package-lock.json`), creates a new `release-v<version>` branch, tags `v<version>`, pushes the branch and the tag.
 7. **GitHub Release** — if `gh` is available, creates the actual Release (`gh release create`) — it's the Release, not the tag push, that triggers `publish.yml` (`on: release: types: [published]`).

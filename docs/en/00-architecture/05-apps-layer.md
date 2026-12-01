@@ -3,13 +3,14 @@
 `utils/*App.ts` holds all the business logic, one file per command. The contract is the same for every one:
 
 ```ts
-const xApp = async ({ /* options from XAppOption */ }: XAppOption): Promise<void> => {
-  try {
-    // ...
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
-  }
-};
+const xApp =
+  async ({} /* options from XAppOption */ : XAppOption): Promise<void> => {
+    try {
+      // ...
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+    }
+  };
 
 export default xApp;
 ```

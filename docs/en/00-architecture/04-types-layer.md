@@ -8,15 +8,15 @@ builder (yargs.option/positional)
   → XApp({ ...options }: XAppOption) (utils/*App.ts)
 ```
 
-| File                         | Type                                                                            | Used by                                       |
-| ----------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `@types/component.ts`         | `ComponentAppOption`                                                            | `create component`                               |
-| `@types/archive.ts`           | `ArchiveAppOption`                                                              | `create archive`                                 |
-| `@types/styles.ts`            | `InjectStyleAppOption`                                                          | `import style`                                   |
-| `@types/base64Converter.ts`   | `Base64ConverterAppOption`                                                      | `base64Converter`                                |
-| `@types/imagemin.ts`          | `ImageminAppOption`                                                             | `imagemin`                                       |
-| `@types/config.ts`            | `KitSys`, `KitPlugin`, `KitConfig`, `ArchiveMode`, `ArchiveItem`, `StyleConfig` | `config/config.ts`, and any `utils/*App.ts` that needs the config shape |
-| `@types/packageJson.ts`       | `PackageJson`                                                                   | `cli.ts` (version/description)                   |
+| File                        | Type                                                                            | Used by                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `@types/component.ts`       | `ComponentAppOption`                                                            | `create component`                                                      |
+| `@types/archive.ts`         | `ArchiveAppOption`                                                              | `create archive`                                                        |
+| `@types/styles.ts`          | `InjectStyleAppOption`                                                          | `import style`                                                          |
+| `@types/base64Converter.ts` | `Base64ConverterAppOption`                                                      | `base64Converter`                                                       |
+| `@types/imagemin.ts`        | `ImageminAppOption`                                                             | `imagemin`                                                              |
+| `@types/config.ts`          | `KitSys`, `KitPlugin`, `KitConfig`, `ArchiveMode`, `ArchiveItem`, `StyleConfig` | `config/config.ts`, and any `utils/*App.ts` that needs the config shape |
+| `@types/packageJson.ts`     | `PackageJson`                                                                   | `cli.ts` (version/description)                                          |
 
 ## `declarations.d.ts`
 

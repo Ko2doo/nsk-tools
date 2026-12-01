@@ -3,16 +3,23 @@
 Every file in `commands/` is a `yargs.CommandModule` with four fields: `command`, `describe`, `builder`, `handler`.
 
 ```ts
-export const command = 'component <names..>';
-export const describe = '...';
+export const command = "component <names..>";
+export const describe = "...";
 
 export const builder = (yargs: Argv): Argv<ComponentAppOption> => {
-  yargs.positional('names', { type: 'string', array: true, demandOption: true });
+  yargs.positional("names", {
+    type: "string",
+    array: true,
+    demandOption: true,
+  });
   return yargs as Argv<ComponentAppOption>;
 };
 
-export const handler = async (argv: ArgumentsCamelCase<ComponentAppOption>): Promise<void> => {
-  const { default: createComponentApp } = await import('../../utils/createComponentApp.js');
+export const handler = async (
+  argv: ArgumentsCamelCase<ComponentAppOption>,
+): Promise<void> => {
+  const { default: createComponentApp } =
+    await import("../../utils/createComponentApp.js");
   await createComponentApp({ names: argv.names });
 };
 ```

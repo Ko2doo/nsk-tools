@@ -3,7 +3,7 @@ description: Sync dev_logs/ with this session's actual progress
 ---
 
 Sync the task log in `dev_logs/` with what this session actually did. This
-is for *session progress*, not for an explicit one-off edit the user asked
+is for _session progress_, not for an explicit one-off edit the user asked
 for (logging something they just described, cancelling a task, rewording an
 entry) — that's `/updatelogs` instead.
 

@@ -3,13 +3,14 @@
 `utils/*App.ts` — вся бизнес-логика, один файл = одна команда. Контракт одинаковый для всех:
 
 ```ts
-const xApp = async ({ /* опции из XAppOption */ }: XAppOption): Promise<void> => {
-  try {
-    // ...
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
-  }
-};
+const xApp =
+  async ({} /* опции из XAppOption */ : XAppOption): Promise<void> => {
+    try {
+      // ...
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+    }
+  };
 
 export default xApp;
 ```

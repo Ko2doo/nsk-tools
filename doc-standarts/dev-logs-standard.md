@@ -28,7 +28,7 @@ and isn't loaded by default anymore.
 This single canonical rule covers every file in this system — this
 standard, `.claude/rules/dev-logs.md`, `.claude/commands/savelogs.md` /
 `updatelogs.md`, and any other config/rule text for the agent: always
-**English** — same convention as code. The actual log *entries* in
+**English** — same convention as code. The actual log _entries_ in
 `dev_logs/` stay in **Russian** — those are read by the human too.
 
 ## File format
@@ -78,6 +78,7 @@ conflict.
 опции в единый справочник — нужно как основа для обновления README.
 
 ### Этапы
+
 - [ ] Пройти по всем командам в src/bin/commands, выписать опции
 - [ ] Сгруппировать по назначению
 - [ ] Свести в единый список для README

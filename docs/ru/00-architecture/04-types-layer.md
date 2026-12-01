@@ -8,15 +8,15 @@ builder (yargs.option/positional)
   → XApp({ ...опции }: XAppOption)   (utils/*App.ts)
 ```
 
-| Файл                         | Тип                                                                             | Используется в                            |
-| ----------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------- |
-| `@types/component.ts`         | `ComponentAppOption`                                                            | `create component`                           |
-| `@types/archive.ts`           | `ArchiveAppOption`                                                              | `create archive`                             |
-| `@types/styles.ts`            | `InjectStyleAppOption`                                                          | `import style`                               |
-| `@types/base64Converter.ts`   | `Base64ConverterAppOption`                                                      | `base64Converter`                            |
-| `@types/imagemin.ts`          | `ImageminAppOption`                                                             | `imagemin`                                   |
-| `@types/config.ts`            | `KitSys`, `KitPlugin`, `KitConfig`, `ArchiveMode`, `ArchiveItem`, `StyleConfig` | `config/config.ts` и любой `utils/*App.ts`, которому нужна форма конфига |
-| `@types/packageJson.ts`       | `PackageJson`                                                                   | `cli.ts` (версия/описание)                   |
+| Файл                        | Тип                                                                             | Используется в                                                           |
+| --------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `@types/component.ts`       | `ComponentAppOption`                                                            | `create component`                                                       |
+| `@types/archive.ts`         | `ArchiveAppOption`                                                              | `create archive`                                                         |
+| `@types/styles.ts`          | `InjectStyleAppOption`                                                          | `import style`                                                           |
+| `@types/base64Converter.ts` | `Base64ConverterAppOption`                                                      | `base64Converter`                                                        |
+| `@types/imagemin.ts`        | `ImageminAppOption`                                                             | `imagemin`                                                               |
+| `@types/config.ts`          | `KitSys`, `KitPlugin`, `KitConfig`, `ArchiveMode`, `ArchiveItem`, `StyleConfig` | `config/config.ts` и любой `utils/*App.ts`, которому нужна форма конфига |
+| `@types/packageJson.ts`     | `PackageJson`                                                                   | `cli.ts` (версия/описание)                                               |
 
 ## `declarations.d.ts`
 

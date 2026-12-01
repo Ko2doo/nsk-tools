@@ -4,13 +4,13 @@
 
 ```ts
 await build({
-  entryPoints: ['src/bin/cli.ts'],
+  entryPoints: ["src/bin/cli.ts"],
   bundle: true,
   minify: true,
-  platform: 'node',
-  target: 'node22',
-  format: 'esm',
-  outfile: 'bin/cli.js',
+  platform: "node",
+  target: "node22",
+  format: "esm",
+  outfile: "bin/cli.js",
   external: Object.keys(dependencies), // from package.json
 });
 ```

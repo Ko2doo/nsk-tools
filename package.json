@@ -47,26 +47,26 @@
   ],
   "dependencies": {
     "archiver": "^8.0.0",
-    "chalk": "^6.0.0",
+    "chalk": "^6.0.1",
     "imagemin": "^9.0.1",
     "imagemin-gifsicle": "^7.0.0",
     "imagemin-jpegtran": "^8.0.0",
     "imagemin-pngquant": "^10.0.0",
     "imagemin-svgo": "^12.0.0",
     "imagemin-webp": "^8.0.0",
-    "svg64": "^2.0.0",
-    "yargs": "^18.1.0"
+    "svg64": "^2.1.0",
+    "yargs": "^18.2.0"
   },
   "devDependencies": {
     "@types/archiver": "^8.0.0",
     "@types/imagemin": "^9.0.1",
     "@types/imagemin-gifsicle": "^7.0.4",
-    "@types/node": "^26.2.0",
+    "@types/node": "^26.6.11",
     "@types/svg64": "^1.1.2",
     "@types/yargs": "^17.0.35",
     "esbuild": "^0.28.2",
-    "prettier": "^3.9.6",
-    "tsx": "^4.23.12",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
 }

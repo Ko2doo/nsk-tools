@@ -3,21 +3,29 @@
 `config/config.ts` — единая точка доступа к системным API, внешним библиотекам и настройкам проекта. Три экспорта:
 
 | Шина        | Содержит                                                              |
-| ----------- | ---------------------------------------------------------------------- |
-| `KITSYS`    | Node API: `fs`, `fsPromises`, `node_path`, `readline`, `__dirname`      |
-| `KITPLUGIN` | Внешние либы: `chalk`, `archiver` (`zip`/`tar`), `svg64`                |
-| `KITCONFIG` | Настройки: `template`, `styles`, `archive`, конфиги imagemin-плагинов   |
+| ----------- | --------------------------------------------------------------------- |
+| `KITSYS`    | Node API: `fs`, `fsPromises`, `node_path`, `readline`, `__dirname`    |
+| `KITPLUGIN` | Внешние либы: `chalk`, `archiver` (`zip`/`tar`), `svg64`              |
+| `KITCONFIG` | Настройки: `template`, `styles`, `archive`, конфиги imagemin-плагинов |
 
 Любой `utils/*App.ts` берёт только то, что ему нужно, через деструктуризацию импорта — Node-модули и внешние либы не импортируются напрямую по всему проекту.
 
 ## Фабрика `createStyleConfig`
 
 ```ts
-function createStyleConfig(extension: string, component_path: string, include_in: string): StyleConfig {
+function createStyleConfig(
+  extension: string,
+  component_path: string,
+  include_in: string,
+): StyleConfig {
   return {
-    extension, component_path, include_in,
-    component_stylesheet: (dir_path, value) => KITSYS.node_path.join(dir_path, `_${value}${extension}`),
-    import_stylesheet: (value) => `\n@use '../../views/components/${value}/_${value}${extension}';\n`,
+    extension,
+    component_path,
+    include_in,
+    component_stylesheet: (dir_path, value) =>
+      KITSYS.node_path.join(dir_path, `_${value}${extension}`),
+    import_stylesheet: (value) =>
+      `\n@use '../../views/components/${value}/_${value}${extension}';\n`,
   };
 }
 ```

@@ -2,22 +2,30 @@
 
 `config/config.ts` is the single access point for system APIs, external libraries, and project settings. Three exports:
 
-| Bus         | Holds                                                                  |
-| ----------- | ------------------------------------------------------------------------ |
-| `KITSYS`    | Node APIs: `fs`, `fsPromises`, `node_path`, `readline`, `__dirname`       |
-| `KITPLUGIN` | External libs: `chalk`, `archiver` (`zip`/`tar`), `svg64`                |
-| `KITCONFIG` | Settings: `template`, `styles`, `archive`, imagemin plugin configs       |
+| Bus         | Holds                                                               |
+| ----------- | ------------------------------------------------------------------- |
+| `KITSYS`    | Node APIs: `fs`, `fsPromises`, `node_path`, `readline`, `__dirname` |
+| `KITPLUGIN` | External libs: `chalk`, `archiver` (`zip`/`tar`), `svg64`           |
+| `KITCONFIG` | Settings: `template`, `styles`, `archive`, imagemin plugin configs  |
 
 Any `utils/*App.ts` takes only what it needs through import destructuring — Node modules and external libs aren't imported directly all over the project.
 
 ## The `createStyleConfig` factory
 
 ```ts
-function createStyleConfig(extension: string, component_path: string, include_in: string): StyleConfig {
+function createStyleConfig(
+  extension: string,
+  component_path: string,
+  include_in: string,
+): StyleConfig {
   return {
-    extension, component_path, include_in,
-    component_stylesheet: (dir_path, value) => KITSYS.node_path.join(dir_path, `_${value}${extension}`),
-    import_stylesheet: (value) => `\n@use '../../views/components/${value}/_${value}${extension}';\n`,
+    extension,
+    component_path,
+    include_in,
+    component_stylesheet: (dir_path, value) =>
+      KITSYS.node_path.join(dir_path, `_${value}${extension}`),
+    import_stylesheet: (value) =>
+      `\n@use '../../views/components/${value}/_${value}${extension}';\n`,
   };
 }
 ```

@@ -1,6 +1,6 @@
 ---
 paths:
-  - '**'
+  - "**"
 ---
 
 # Dangerous git / package-manager / release commands
@@ -19,7 +19,7 @@ click). Only commands that can genuinely hurt are gated, in two tiers:
 - **Never** (`deny`): `push`, `commit`, `tag`. Only the user runs these, by
   hand, always.
 - **Ask**: `reset`, `revert`, `restore`, `clean`, `rebase`, and `branch
-  -d`/`-D`/`--delete` (deleting a branch; plain `git branch` to list or
+-d`/`-D`/`--delete` (deleting a branch; plain `git branch` to list or
   create one is fine) — legitimate right after the user explicitly asks for
   that specific rollback/cleanup/branch deletion.
 - Everything else — `status`, `log`, `diff`, `checkout`, plain `branch`,
@@ -37,8 +37,8 @@ runs it themselves:
   `git commit -m "..."` one-liner.
 - A larger change (many files, several unrelated edits bundled, a rename/move
   pass) → the heredoc form (`git commit -m "$(cat <<'EOF' ...
-  EOF
-  )"`) with a multi-line body: summary line, blank line, details.
+EOF
+)"`) with a multi-line body: summary line, blank line, details.
 - Commit messages are short, technical, in English.
 - Never add a `Co-Authored-By` / Claude-attribution line — the commit is the
   user's own action (they review and run it), so it carries only their
