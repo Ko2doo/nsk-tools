@@ -163,6 +163,16 @@ npx nsk-tools base64Converter -m all -p ./src/assets/img
 npx nsk-tools <command> --help
 ```
 
+## Документация
+
+Внутренняя архитектура (как устроен `src/bin/`, слои CLI/Commands/Config/Types/Apps,
+процесс сборки и релиза) задокументирована в `docs/`:
+
+- 🇬🇧 English — [`docs/en/`](docs/en/00-architecture/00-project-structure.md)
+- 🇷🇺 Русский — [`docs/ru/`](docs/ru/00-architecture/00-project-structure.md)
+
+Порядок чтения: Architecture → Build and Release → Guides.
+
 ## Лицензия
 
 MIT

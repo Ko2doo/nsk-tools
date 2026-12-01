@@ -163,6 +163,16 @@ Full help for any command:
 npx nsk-tools <command> --help
 ```
 
+## Documentation
+
+Internal architecture (how `src/bin/` is laid out, the CLI/Commands/Config/Types/Apps
+layers, build and release process) is documented in `docs/`:
+
+- 🇬🇧 English — [`docs/en/`](docs/en/00-architecture/00-project-structure.md)
+- 🇷🇺 Русский — [`docs/ru/`](docs/ru/00-architecture/00-project-structure.md)
+
+Reading order: Architecture → Build and Release → Guides.
+
 ## License
 
 MIT
